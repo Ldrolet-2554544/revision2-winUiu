@@ -71,7 +71,9 @@ namespace HalloWinUI.ViewModels.Pages
             _nouvelleMaison = new MaisonViewModel(new Maison());
 
         }
-
+        /// <summary>
+        /// Charge les maisons de l'app et lis le nombre de bonbons
+        /// </summary>
         public void ChargerMaisons()
         {
             Maisons.Clear();
@@ -83,6 +85,7 @@ namespace HalloWinUI.ViewModels.Pages
 
                 MaisonViewModel maisonModel = new MaisonViewModel(maison);
 
+                
                 maisonModel.NombreBonbon = _maisonDataProvider.NombreBonbonsMaison(maison.Id);
 
                 Maisons.Add(maisonModel);

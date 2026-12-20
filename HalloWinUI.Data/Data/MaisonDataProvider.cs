@@ -76,6 +76,11 @@ namespace HalloWinUI.Data.Data
 
 
         }
+        /// <summary>
+        /// Calcule le nombre de bonbon dans la maison spécifié avec son Id
+        /// </summary>
+        /// <param name="maisonId">Le Id de la maison à calculer les bonbons</param>
+        /// <returns></returns>
         public int NombreBonbonsMaison(int maisonId)
         {
             return _context.Bonbons

@@ -51,7 +51,11 @@ namespace HalloWinUI.Views
             base.OnNavigatedFrom(e);
             _context.Dispose();
         }
-
+        /// <summary>
+        /// Enregistre la modification
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnEnregistrer_Click(object sender, RoutedEventArgs e)
         {
             if (ViewModel.Enregistrer())
@@ -59,7 +63,11 @@ namespace HalloWinUI.Views
                 Frame.GoBack();
             }
         }
-
+        /// <summary>
+        /// Annule la modification
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void btnAnnuler_Click(object sender, RoutedEventArgs e)
         {
             Frame.GoBack();

@@ -8,7 +8,9 @@ namespace HalloWinUI.ViewModels
     public class MaisonViewModel : ValidableViewModel
     {
         private readonly Maison _maison;
-
+        /// <summary>
+        /// Nombre de bonbons associés à la maison
+        /// </summary>
         public int NombreBonbon { get; set; }
 
         public MaisonViewModel(Maison maison)
