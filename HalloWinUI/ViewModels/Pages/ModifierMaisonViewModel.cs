@@ -38,9 +38,17 @@ namespace HalloWinUI.ViewModels.Pages
         /// <returns>Vrai si la maison a été modifiée, faux si le formulaire contient des erreurs.</returns>
         public bool Enregistrer()
         {
-            // TODO: Modification d'une maison (seulement si le formulaire est valide)
+            if (MaisonEdit.validerTout())
+            {
+                _maisonDataProvider.ModifierMaison(new Maison(MaisonEdit.Adresse, MaisonEdit.CodePostal, MaisonEdit.Ville)
+                {
+                    Id = MaisonEdit.Id
+                });
 
-            return true;
+                return true;
+            }
+            MaisonEdit = new MaisonViewModel(new Maison());
+            return false;
         }
     }
 }

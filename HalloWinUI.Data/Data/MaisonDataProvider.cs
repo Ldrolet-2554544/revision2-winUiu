@@ -31,12 +31,27 @@ namespace HalloWinUI.Data.Data
 
         public void ModifierMaison(Maison maison)
         {
-            // TODO: Modification d'une maison
+            Maison? maisonmodification = _context.Maisons.Find(maison.Id);
+            if (maisonmodification != null)
+            {
+                maisonmodification.Adresse = maison.Adresse;
+                maisonmodification.Ville = maison.Ville;
+                maisonmodification.CodePostal = maison.CodePostal;
+                _context.SaveChanges();
+            }
+
         }
 
         public void SupprimerMaison(int maisonId)
         {
-            // TODO: Suppression d'une maison
+
+            Maison? maison = _context.Maisons.Find(maisonId);
+
+            if (maison != null)
+            {
+                _context.Maisons.Remove(maison);
+                _context.SaveChanges();
+            }
         }
 
         public void MettreAJourSignalement(int maisonId, bool estSignalee)
