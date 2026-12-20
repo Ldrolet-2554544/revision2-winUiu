@@ -30,7 +30,7 @@
                 <ItemsView
                     AutomationProperties.Name="Erreurs de l'adresse"
                     Foreground="{StaticResource CouleurErreurBrush}"
-                    ItemsSource="">
+                    ItemsSource="{x:Bind ViewModel.MaisonEdit.GetErrors('Adresse'), Mode=OneWay}">
                     <ItemsView.Resources>
                         <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
                     </ItemsView.Resources>
@@ -46,7 +46,7 @@
                 <ItemsView
                     AutomationProperties.Name="Erreurs du code postal"
                     Foreground="{StaticResource CouleurErreurBrush}"
-                    ItemsSource="">
+                    ItemsSource="{x:Bind ViewModel.MaisonEdit.GetErrors('CodePostal'), Mode=OneWay}">
                     <ItemsView.Resources>
                         <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
                     </ItemsView.Resources>
@@ -61,7 +61,7 @@
                 <ItemsView
                     AutomationProperties.Name="Erreurs de la ville"
                     Foreground="{StaticResource CouleurErreurBrush}"
-                    ItemsSource="">
+                    ItemsSource="{x:Bind ViewModel.MaisonEdit.GetErrors('Ville'), Mode=OneWay}">
                     <ItemsView.Resources>
                         <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
                     </ItemsView.Resources>

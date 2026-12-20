@@ -52,7 +52,22 @@ namespace HalloWinUI.Views
                 return;
             }
 
-            // TODO: Confirmation de suppression
+            ContentDialog dialogue = new ContentDialog
+            {
+                Title = "Supprimer la demande",
+                Content = $"Voulez-vous vraiment supprimer la maison « {ViewModel.MaisonSelectionnee.Adresse} » ?",
+                PrimaryButtonText = "Supprimer",
+                CloseButtonText = "Annuler",
+                DefaultButton = ContentDialogButton.Close,
+                XamlRoot = this.XamlRoot
+            };
+
+            ContentDialogResult resultat = await dialogue.ShowAsync();
+
+            if (resultat == ContentDialogResult.Primary)
+            {
+                ViewModel.SupprimerMaison();
+            }
         }
 
         private void chkSignaler_Click(object sender, RoutedEventArgs e)
