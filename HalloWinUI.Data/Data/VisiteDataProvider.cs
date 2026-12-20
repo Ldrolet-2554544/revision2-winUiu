@@ -11,16 +11,18 @@ namespace HalloWinUI.Data.Data
             _context = context;
         }
 
-        public List<(Maison Maison, DateTime DateVisite)> GetMaisonsVisiteesParEnfant(int enfantId)
+        public List<(Maison? Maison, DateTime DateVisite)> GetMaisonsVisiteesParEnfant(int enfantId)
         {
-            // TODO: Indice
-            //.Select(v => new
-            //    {
-            //        Maison = v.Maison,
-            //        DateVisite = v.DateVisite
-            //    })
-
-            throw new NotImplementedException();
+            return _context.Visites
+                .Where(v => v.EnfantId == enfantId)
+                .Select(v => new
+                {
+                    Maison = v.Maison,
+                    DateVisite = v.DateVisite
+                })
+                .AsEnumerable()
+                .Select(v => (Maison: v.Maison, DateVisite: v.DateVisite))
+                .ToList();
         }
     }
 }
