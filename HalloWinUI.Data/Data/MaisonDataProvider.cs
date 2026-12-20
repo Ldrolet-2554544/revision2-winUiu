@@ -19,8 +19,18 @@ namespace HalloWinUI.Data.Data
 
         public List<Maison> GetMaisons(FiltreMaisonStatut filtre)
         {
-            // TODO: Filtre de maisons fonctionnel
+
+            if (filtre == FiltreMaisonStatut.NonSignalees) 
+            {
+                return _context.Maisons.Where(m => !m.EstSignalee).ToList();
+            }
+            else if (filtre == FiltreMaisonStatut.Signalees)
+            {
+                return _context.Maisons.Where(m => m.EstSignalee).ToList();
+            }
+
             return _context.Maisons.ToList();
+
         }
 
         public void AjouterMaison(Maison maison)
