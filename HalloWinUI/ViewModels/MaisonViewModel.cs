@@ -1,20 +1,22 @@
 ﻿using HalloWinUI.Data.Models;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace HalloWinUI.ViewModels
 {
-    public class MaisonViewModel : BaseViewModel
+    public class MaisonViewModel : ValidableViewModel
     {
         private readonly Maison _maison;
 
         public MaisonViewModel(Maison maison)
         {
             _maison = maison;
-
-            // TODO: Validations
         }
 
         public int Id => _maison.Id;
 
+        [MaxLength(100, ErrorMessage = "L'adresse doit contenir au maximum 100 caractères")]
+        [MinLength(5, ErrorMessage = "L'adresse doit contenir au moins 2 caractères")]
         public string Adresse
         {
             get => _maison.Adresse;
@@ -23,11 +25,14 @@ namespace HalloWinUI.ViewModels
                 if (_maison.Adresse != value)
                 {
                     _maison.Adresse = value;
+                    Validate(value);
                     RaisePropertyChanged();
                 }
             }
         }
 
+        [RegularExpression(@"^[GHJ][0-9][ABCEGHJKLMNPRSTVWXYZ]\s?[0-9][ABCEGHJKLMNPRSTVWXYZ][0-9]$",
+    ErrorMessage = "Le code postal doit être au format Candadien Québécois.")]
         public string CodePostal
         {
             get => _maison.CodePostal;
@@ -36,11 +41,14 @@ namespace HalloWinUI.ViewModels
                 if (_maison.CodePostal != value)
                 {
                     _maison.CodePostal = value;
+                    Validate(value);
                     RaisePropertyChanged();
                 }
             }
         }
 
+        [MaxLength(50, ErrorMessage = "La ville doit contenir au maximum 50 caractères")]
+        [MinLength(2, ErrorMessage = "La ville doit contenir au moins 2 caractères")]
         public string Ville
         {
             get => _maison.Ville;
@@ -49,6 +57,7 @@ namespace HalloWinUI.ViewModels
                 if (_maison.Ville != value)
                 {
                     _maison.Ville = value;
+                    Validate(value);
                     RaisePropertyChanged();
                 }
             }
