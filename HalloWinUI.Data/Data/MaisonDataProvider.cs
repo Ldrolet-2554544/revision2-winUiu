@@ -68,7 +68,7 @@ namespace HalloWinUI.Data.Data
         {
             Maison? maisonmodification = _context.Maisons.Find(maisonId);
 
-            if (!estSignalee && maisonmodification != null)
+            if (maisonmodification != null)
             {
                 maisonmodification.EstSignalee = estSignalee;
                 _context.SaveChanges();
