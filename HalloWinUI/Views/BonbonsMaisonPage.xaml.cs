@@ -5,6 +5,7 @@ using HalloWinUI.ViewModels.Pages;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using System;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -49,6 +50,31 @@ namespace HalloWinUI.Views
         private void btnRetour_Click(object sender, RoutedEventArgs e)
         {
             Frame.GoBack();
+        }
+
+        private async void btnSuprimmerBonbon_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button bouton || bouton.DataContext is not BonbonViewModel bonbon)
+            {
+                return;
+            }
+
+            ContentDialog dialogue = new ContentDialog
+            {
+                Title = "Supprimer le bonbon",
+                Content = $"Voulez-vous vraiment supprimer la maison « {bonbon.Nom} » ?",
+                PrimaryButtonText = "Supprimer",
+                CloseButtonText = "Annuler",
+                DefaultButton = ContentDialogButton.Close,
+                XamlRoot = this.XamlRoot
+            };
+
+            ContentDialogResult resultat = await dialogue.ShowAsync();
+
+            if (resultat == ContentDialogResult.Primary)
+            {
+                ViewModel.SuprimmerBonbon(bonbon);
+            }
         }
     }
 }

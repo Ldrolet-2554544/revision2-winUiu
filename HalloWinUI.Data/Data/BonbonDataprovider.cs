@@ -15,6 +15,17 @@ namespace HalloWinUI.Data.Data
         {
             return _context.Bonbons.Where(b => b.MaisonId == maisonId).ToList();
         }
+        public void SupprimerBonbon(int bonbonId)
+        {
+
+            Bonbon? bonbon = _context.Bonbons.Find(bonbonId);
+
+            if (bonbon!= null)
+            {
+                _context.Bonbons.Remove(bonbon);
+                _context.SaveChanges();
+            }
+        }
 
     }
 }

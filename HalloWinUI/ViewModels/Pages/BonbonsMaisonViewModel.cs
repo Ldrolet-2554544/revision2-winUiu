@@ -81,5 +81,16 @@ namespace HalloWinUI.ViewModels.Pages
                 Bonbons.Add(new BonbonViewModel(bonbon));
             }
         }
+
+        public void SuprimmerBonbon(BonbonViewModel bonbon)
+        {
+            if (bonbon == null)
+            {
+                return;
+            }
+
+            _bonbonDataProvider.SupprimerBonbon(bonbon.Id);
+            ChargerBonbons(MaisonId, AdresseMaison);
+        }
     }
 }
