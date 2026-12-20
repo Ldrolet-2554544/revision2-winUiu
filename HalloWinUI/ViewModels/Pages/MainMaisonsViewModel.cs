@@ -115,7 +115,8 @@ namespace HalloWinUI.ViewModels.Pages
         /// <param name="maison">La maison dont la case Signaler a été cochée ou décochée</param>
         public void EnregistrerSignalement(MaisonViewModel maison)
         {
-            // TODO: Mise à jour de EstSignalee dans la base de données
+            _maisonDataProvider.MettreAJourSignalement(maison.Id, maison.EstSignalee);
+            ChargerMaisons();
         }
     }
 }

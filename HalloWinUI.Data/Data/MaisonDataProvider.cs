@@ -66,7 +66,15 @@ namespace HalloWinUI.Data.Data
 
         public void MettreAJourSignalement(int maisonId, bool estSignalee)
         {
-            // TODO: Mise à jour de EstSignalee dans la base de données
+            Maison? maisonmodification = _context.Maisons.Find(maisonId);
+
+            if (!estSignalee && maisonmodification != null)
+            {
+                maisonmodification.EstSignalee = estSignalee;
+                _context.SaveChanges();
+            }
+
+
         }
     }
 }
