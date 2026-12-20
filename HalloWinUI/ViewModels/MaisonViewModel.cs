@@ -1,5 +1,6 @@
 ﻿using HalloWinUI.Data.Models;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace HalloWinUI.ViewModels
@@ -11,6 +12,10 @@ namespace HalloWinUI.ViewModels
         public MaisonViewModel(Maison maison)
         {
             _maison = maison;
+
+            _errors.Add(nameof(Adresse), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(CodePostal), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(Ville), new ObservableCollection<ValidationResult>());
         }
 
         public int Id => _maison.Id;
@@ -88,5 +93,13 @@ namespace HalloWinUI.ViewModels
         public string StatutCouleur => _maison.EstSignalee ? "#C42B1C" : "#0F7B0F";
 
         // TODO: Quantité totale de bonbons de la maison (affichée sur la carte)
+
+        public bool validerTout()
+        {
+            Validate(Adresse, nameof(Adresse));
+            Validate(CodePostal, nameof(CodePostal));
+            Validate(Ville, nameof(Ville));
+            return EstValide;
+        }
     }
 }

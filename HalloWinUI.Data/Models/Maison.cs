@@ -13,5 +13,12 @@
 
         // Relation N:M avec Enfant, via la classe d'association Visite
         public List<Visite> Visites { get; set; } = new List<Visite>();
+
+        public Maison(string adresse = "", string codePostal ="", string ville = "")
+        {
+            Adresse = adresse;
+            CodePostal = codePostal;
+            Ville = ville;
+        }
     }
 }

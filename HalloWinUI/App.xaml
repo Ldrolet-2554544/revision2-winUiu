@@ -12,8 +12,10 @@
                 <!--  Other merged dictionaries here  -->
             </ResourceDictionary.MergedDictionaries>
 
-            <!--  Thème clair imposé (RequestedTheme) : les couleurs de l'application ont été choisies
-                  pour un contraste d'au moins 4,5:1 sur un fond clair.  -->
+            <!--
+                Thème clair imposé (RequestedTheme) : les couleurs de l'application ont été choisies
+                pour un contraste d'au moins 4,5:1 sur un fond clair.
+            -->
 
             <!--  Messages d'erreur de validation : contraste d'environ 5,1:1 sur le fond de la page  -->
             <SolidColorBrush x:Key="CouleurErreurBrush" Color="#C42B1C" />
