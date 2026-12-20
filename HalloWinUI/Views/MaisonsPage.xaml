@@ -159,6 +159,10 @@
 
                             <StackPanel>
                                 <!--  TODO: Quantité totale de bonbons  -->
+                                    <TextBlock
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    Text="{x:Bind NombreBonbon, Mode=OneWay}" />             
                                 <TextBlock
                                     FontSize="14"
                                     FontWeight="SemiBold"

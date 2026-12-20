@@ -69,6 +69,7 @@ namespace HalloWinUI.ViewModels.Pages
         {
             _maisonDataProvider = maisonDataProvider;
             _nouvelleMaison = new MaisonViewModel(new Maison());
+
         }
 
         public void ChargerMaisons()
@@ -79,7 +80,14 @@ namespace HalloWinUI.ViewModels.Pages
             foreach (Maison maison in maisons)
             {
                 // TODO: Quantité totale de bonbons de la maison
-                Maisons.Add(new MaisonViewModel(maison));
+
+                MaisonViewModel maisonModel = new MaisonViewModel(maison);
+
+                maisonModel.NombreBonbon = _maisonDataProvider.NombreBonbonsMaison(maison.Id);
+
+                Maisons.Add(maisonModel);
+
+
             }
         }
 

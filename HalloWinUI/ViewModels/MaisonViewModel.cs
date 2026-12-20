@@ -9,10 +9,11 @@ namespace HalloWinUI.ViewModels
     {
         private readonly Maison _maison;
 
+        public int NombreBonbon { get; set; }
+
         public MaisonViewModel(Maison maison)
         {
             _maison = maison;
-
             _errors.Add(nameof(Adresse), new ObservableCollection<ValidationResult>());
             _errors.Add(nameof(CodePostal), new ObservableCollection<ValidationResult>());
             _errors.Add(nameof(Ville), new ObservableCollection<ValidationResult>());

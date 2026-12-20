@@ -76,5 +76,11 @@ namespace HalloWinUI.Data.Data
 
 
         }
+        public int NombreBonbonsMaison(int maisonId)
+        {
+            return _context.Bonbons
+                .Where(b => b.MaisonId == maisonId)
+                .Sum(b => b.Quantite);
+        }
     }
 }

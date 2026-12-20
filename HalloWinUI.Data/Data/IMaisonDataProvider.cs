@@ -25,5 +25,8 @@ namespace HalloWinUI.Data.Data
         /// Enregistre le statut signalé (ou non) d'une maison
         /// </summary>
         void MettreAJourSignalement(int maisonId, bool estSignalee);
+
+
+        int NombreBonbonsMaison(int maisonId);
     }
 }
