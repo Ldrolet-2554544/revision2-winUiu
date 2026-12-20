@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="HalloWinUI.Views.ModifierBonbonPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <!--  16 : entre le bord de la page et son contenu ; 12 : entre les zones (champs)  -->
+        <StackPanel
+            MaxWidth="600"
+            Padding="16"
+            HorizontalAlignment="Left"
+            Spacing="12">
+
+            <TextBlock
+                AutomationProperties.HeadingLevel="Level1"
+                FontSize="28"
+                FontWeight="SemiBold"
+                Text="{x:Bind ViewModel.Titre, Mode=OneWay}" />
+
+            <TextBox
+                Header="Nom"
+                MaxLength="50"
+                PlaceholderText="Ex. : Chocolat au lait"
+                Text="{x:Bind ViewModel.BonbonEdit.Nom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <ItemsView
+        AutomationProperties.Name="Erreurs de l'adresse"
+        Foreground="{StaticResource CouleurErreurBrush}"
+        ItemsSource="{x:Bind ViewModel.BonbonEdit.GetErrors('Nom'), Mode=OneWay}">
+                <ItemsView.Resources>
+                    <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
+                </ItemsView.Resources>
+            </ItemsView>
+
+            <NumberBox
+                Header="Quantité"
+                SpinButtonPlacementMode="Inline"
+                Value="{x:Bind ViewModel.BonbonEdit.Quantite, Mode=TwoWay}" />
+            <ItemsView
+        AutomationProperties.Name="Erreur de la quantité"
+        Foreground="{StaticResource CouleurErreurBrush}"
+        ItemsSource="{x:Bind ViewModel.BonbonEdit.GetErrors('Quantite'), Mode=OneWay}">
+                <ItemsView.Resources>
+                    <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
+                </ItemsView.Resources>
+            </ItemsView>
+
+
+            <ComboBox
+                Width="250"
+                Header="Catégorie"
+                ItemsSource="{x:Bind ViewModel.CategoriesDisponibles}"
+                SelectedItem="{x:Bind ViewModel.BonbonEdit.Categorie, Mode=TwoWay}" />
+
+            <!--  Boutons : 8 entre les boutons  -->
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button
+                    Click="btnEnregistrer_Click"
+                    Content="Enregistrer"
+                    Style="{StaticResource AccentButtonStyle}" />
+                <Button Click="btnAnnuler_Click" Content="Annuler" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

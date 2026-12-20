@@ -31,6 +31,11 @@
                 FontSize="14"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Text="{x:Bind ViewModel.AdresseMaison, Mode=OneWay}" />
+            <Button
+                Margin="0,8,0,0"
+                Click="btnAjouterBonbon_Click"
+                Content="Ajouter un bonbon"
+                Style="{StaticResource AccentButtonStyle}" />
         </StackPanel>
 
         <GridView
@@ -68,6 +73,7 @@
                                 <Run Text="{x:Bind Categorie, Mode=OneWay}" />
                             </TextBlock>
                             <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Click="btnModifierBonbon_Click" Content="Modifier" />
                                 <Button Click="btnSuprimmerBonbon_Click" Content="Supression du bonbon" />
                             </StackPanel>
                         </StackPanel>

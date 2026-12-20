@@ -52,6 +52,21 @@ namespace HalloWinUI.Views
             Frame.GoBack();
         }
 
+        private void btnAjouterBonbon_Click(object sender, RoutedEventArgs e)
+        {
+            // On passe l'Id de la maison : le nouveau bonbon lui appartiendra
+            Frame.Navigate(typeof(ModifierBonbonPage), ViewModel.MaisonId);
+        }
+
+        private void btnModifierBonbon_Click(object sender, RoutedEventArgs e)
+        {
+            // Le bouton est dans la carte : son DataContext est le bonbon de cette carte
+            if (sender is Button bouton && bouton.DataContext is BonbonViewModel bonbon)
+            {
+                Frame.Navigate(typeof(ModifierBonbonPage), bonbon);
+            }
+        }
+
         private async void btnSuprimmerBonbon_Click(object sender, RoutedEventArgs e)
         {
             if (sender is not Button bouton || bouton.DataContext is not BonbonViewModel bonbon)
