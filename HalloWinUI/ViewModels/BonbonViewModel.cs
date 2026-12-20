@@ -1,5 +1,6 @@
 ﻿using HalloWinUI.Data.Models;
 using HalloWinUI.Data.Models.EnumPersonnalises;
+using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;

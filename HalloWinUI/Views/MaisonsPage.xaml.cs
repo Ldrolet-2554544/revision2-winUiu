@@ -45,6 +45,14 @@ namespace HalloWinUI.Views
             ViewModel.AjouterMaison();
         }
 
+        private void btnBonbon_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button bouton && bouton.DataContext is MaisonViewModel maison)
+            {
+                Frame.Navigate(typeof(BonbonsMaisonPage), maison);
+            }
+        }
+
         private async void btnSupprimer_Click(object sender, RoutedEventArgs e)
         {
             if (ViewModel.MaisonSelectionnee is null)

@@ -91,7 +91,7 @@ namespace HalloWinUI.ViewModels.Pages
                 {
                     Id = NouvelleMaison.Id
                 });
-              
+
             }
             NouvelleMaison = new MaisonViewModel(new Maison());
             this.ChargerMaisons();
